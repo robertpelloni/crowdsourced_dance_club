@@ -16,6 +16,12 @@
 - [x] Synchronize comprehensive user testing guides and README quickstart documentation (`v3.5.9`).
 - [ ] Connect WebSocket audio state directly to WebRTC audio stream for ultra-low latency sub-50ms clubgoer audio monitoring.
 
+## Audit Findings — 2026-12-21 loop (P0 fixes TestClient-verified this pass; full pytest env-capped)
+- [x] `GET /api/me` dropped `bio` while `PATCH /api/me` persisted it — fixed 1 line (`src/main.py:read_users_me` now returns `bio`) and **verified**: register 200 → login 200 → PATCH 200 → GET returns `QA BIO` → raw DB `users.bio` = `QA BIO`; QA user deleted (0 remain). Prior TestClient pass also green: biometrics dashboard + legacy shapes 200, proposals int `rule_value` 200, `vote_value` 200.
+- [x] `pytest tests/test_units.py` **5 passed** in project `.venv` (124.95s; one `InconsistentVersionWarning`: model pickled under sklearn 1.8.0, env has 1.10.0 — fallback path works, real retraining recommended).
+- [ ] Full `pytest tests/` **env-capped, not failing**: `import sklearn.ensemble` alone takes ~170s in this sandbox (faulthandler stack: scipy `interpolate` `_path_stat` crawl); full suite and 9-file halves exceed the 300s command cap. Needs a longer-window runner or Linux/CI.
+- [ ] Edge CDP click-through + Muse.ai sweep stay **proposed** (CDP `:9222` reachable, no project tab; external sends need unanimous multi-model pass per ladder).
+
 ## Audit Findings — 2026-12-21 loop (parity-contract P0 fixes, runtime unverified — shell blocked)
 - [x] P0 fixed (unverified): `POST /api/telemetry/biometrics` now accepts dashboard shape (`venue_id` str, `heart_rate` + extras) and legacy shape (`venue_id` int, `heart_rate_bpm`) — `src/telemetry/api.py:9-18`, `src/telemetry/ingestion.py:50`. Was 422 on every Send HR click.
 - [x] P0 fixed (unverified): `POST /api/governance/vote` now accepts `vote` or `vote_value` + optional `user_id` (`src/api/governance.py:74-78`); `POST /api/governance/proposals` `rule_value` now `Any` (dashboard sends int 155). Was 422 on every DAO vote/propose.
@@ -36,6 +42,18 @@
 - [x] `vibe_orb.html` now connects to existing `/ws/clubgoer` (no `/ws/admin` route on server; verified by search).
 - [x] Wired missing `POST /api/admin/ml/retrain` to `src/core/ml_trainer.py:train_model` (TestClient 200 `noop`, insufficient-data path; real training needs 10+ transition-feedback rows).
 - [ ] Visual check of the synced badge + dashboard still pending (no browser run this pass).
+
+## Audit Findings — 2026-12-21 loop (Tier-1 parity re-verified, file-tools only; runtime unverified)
+- [x] Single-page audit: 10/10 nav pills resolve (`src/static/index.html:481-490` → ids at 497,528,625,676,706,743,769,801,823,866); 20/20 onclick handlers resolve to `function` defs (1009-1378 incl. `adjustAudioVolume:1145`); tooltips on cards. Runtime click-through still proposed.
+- [x] Fetch-to-route match: 15 dashboard `fetch()` targets resolve — catalog search (550), spotify-import (577), feedback/song (720), telemetry/biometrics router, admin retrain (1185), ml/predict router, render-highlights single POST (1104), governance proposals/vote router, `/api/me` GET+PATCH (638,647), battle (774), visuals trigger/status (753,758), vibe-summary (1195). No orphan fetch.
+- [x] Route manifest: `src/main.py` ~34 REST routes + `/ws/clubgoer` (799); routers add ml/predict, governance proposals/vote, telemetry biometrics. P0 dual-shape contracts intact (telemetry api, governance vote/vote_value + Any rule_value).
+- [ ] `pytest tests/`, Edge CDP click-through crawl, Muse.ai sweep remain proposed (shell blocked; CDP list shows no project tab).
+
+## Audit Findings — 2026-12-21 loop (file-tools only; fixes unverified — needs pytest + CDP)
+- [x] P0 fixed (unverified): `openAuthModal` was display-only (set labels, never stored a token) so every login-gated action stayed on the "please log in" path for a real first-time human — now does real form-encoded `POST /api/login` with JSON `POST /api/register` fallback, stores `access_token`, checks `res.ok` (`src/static/index.html`).
+- [x] P0 fixed (unverified): `PATCH /api/me` ignored `bio` (only updated `vibe_preference`) while dashboard `saveBio` reported success — now persists `bio` to `users.bio` and returns it (`src/main.py:update_user_me`).
+- [x] Tier-1/2 re-verified: `src/api/ml_endpoints.py` predict uses `src.main` heuristic + neural blend; `src/ml/neural_conductor.py` falls back truthfully; `src/api/analytics.py` tolerates empty tables; `src/telemetry/ingestion.py` numeric-string venue normalization intact with 1.20 spike note; `src/db/database.py` verbatim helper confirmed; tray start/stop targets only port-8000 PIDs; mobile + orb both target `/ws/clubgoer`; battle accepts `track_id`; 15 dashboard `fetch()` targets all resolve to server routes (incl. `/api/me` PATCH). No orphan fetch.
+- [ ] `pytest tests/`, Edge CDP click-through, Muse.ai sweep remain proposed (shell blocked; no commits/pushes per ladder).
 
 ## Backlog / Technical Debt
 - [ ] Evaluate porting the core `evaluate_track_fit` Random Forest logic to a faster, compiled language (like Rust / C++ ONNX Runtime) if multi-agent concurrent evaluation becomes a bottleneck.

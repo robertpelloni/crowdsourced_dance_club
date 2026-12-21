@@ -1,6 +1,8 @@
 # Changelog
 
-## [Unreleased] - Parity-contract P0 fixes (VERIFIED backend — pytest 53 passed + TestClient crawl 20/20 200s with QA rows cleaned; Edge CDP click-through still proposed, no version bump)
+## [Unreleased] - Parity-contract P0 fixes (prior: VERIFIED backend — pytest 53 passed + TestClient crawl 20/20 200s; this pass: UNVERIFIED — needs pytest + CDP, no version bump)
+- **Auth truthfulness (`src/static/index.html:openAuthModal`):** was display-only (never stored a token); now real form-encoded `POST /api/login` with JSON `POST /api/register` fallback, `access_token` stored, `res.ok` checked.
+- **Profile bio persistence (`src/main.py:update_user_me`):** `PATCH /api/me` ignored `bio` while dashboard reported success; now persists `users.bio` and returns it.
 - **Telemetry biometrics (`src/telemetry/api.py`, `src/telemetry/ingestion.py`):** accepts dashboard shape (`venue_id` str, `heart_rate`) and legacy shape (`venue_id` int, `heart_rate_bpm`); `GET /biometrics/{venue_id}` now `str` (numeric ids still match). Legacy callers unaffected.
 - **DAO governance (`src/api/governance.py`):** `POST /vote` accepts `vote` or `vote_value` + optional `user_id`; `POST /proposals` `rule_value` now `Any` (dashboard sends int). Legacy `{"proposal_id", "vote"}` and `rule_value: "145"` string still pass.
 - **Dashboard truthfulness (`src/static/index.html`):** likes login-gated + `res.ok` checked; vibe/bio PATCH `/api/me` when logged in; retrain error no longer fake-success.

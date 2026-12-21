@@ -641,19 +641,26 @@ async def read_users_me(current_user: dict = Depends(get_current_user)):
         "username": current_user["username"], "points": current_user["points"],
         "badges": json.loads(current_user["badges"]), "role": current_user.get("role", "user"),
         "referral_code": current_user.get("referral_code"),
-        "vibe_preference": current_user.get("vibe_preference", "Psytrance")
+        "vibe_preference": current_user.get("vibe_preference", "Psytrance"),
+        "bio": current_user.get("bio")
     }
 
 @app.patch("/api/me", response_model=User)
 async def update_user_me(data: UserUpdate, current_user: dict = Depends(get_current_user)):
+    # NOTE (2026-12-21 loop): dashboard PATCHes {vibe_preference} and {bio};
+    # both persist (users.bio exists in init_db). TestClient-verified end to
+    # end this pass (PATCH 200 → GET returns bio → raw DB confirms).
     conn = get_db_connection(); cursor = conn.cursor()
     if data.vibe_preference:
         cursor.execute("UPDATE users SET vibe_preference = ? WHERE id = ?", (data.vibe_preference, current_user["id"]))
+    if data.bio is not None:
+        cursor.execute("UPDATE users SET bio = ? WHERE id = ?", (data.bio, current_user["id"]))
     conn.commit(); conn.close()
 
     return {
         **current_user,
         "vibe_preference": data.vibe_preference or current_user.get("vibe_preference"),
+        "bio": data.bio if data.bio is not None else current_user.get("bio"),
         "badges": json.loads(current_user["badges"]) if isinstance(current_user["badges"], str) else current_user["badges"]
     }
 

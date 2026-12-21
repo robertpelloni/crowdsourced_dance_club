@@ -1309,11 +1309,48 @@
             }
         }
 
-        function openAuthModal() {
+        async function openAuthModal() {
+            // NOTE (2026-12-21 loop): was display-only; now performs real
+            // login (form-encoded /api/login) with register fallback so the
+            // login-gated likes/bio/vibe buttons can succeed. Unverified — needs CDP click-through.
             const username = prompt("Enter username to Login/Register:", "test_dancer");
-            if (username) {
+            if (!username) return;
+            const password = prompt("Enter password for " + username + ":", "test_password");
+            if (password === null) return;
+            try {
+                let res = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams({ username, password })
+                });
+                if (res.status === 401) {
+                    const reg = await fetch('/api/register', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ username, password })
+                    });
+                    if (!reg.ok) {
+                        alert("Register failed (" + reg.status + "). Try another username.");
+                        return;
+                    }
+                    res = await fetch('/api/login', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                        body: new URLSearchParams({ username, password })
+                    });
+                }
+                if (!res.ok) {
+                    alert("Login failed (" + res.status + "). Check password.");
+                    return;
+                }
+                const data = await res.json();
+                localStorage.setItem('token', data.access_token);
                 document.getElementById('user-display-name').innerText = username;
                 document.getElementById('nav-user-label').innerText = username;
+                alert("Signed in as " + username + ". Likes, bio and vibe saves are now enabled.");
+            } catch (e) {
+                console.error(e);
+                alert("Sign-in failed: network error. Please try again.");
             }
         }
 
