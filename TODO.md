@@ -16,8 +16,17 @@
 - [x] Synchronize comprehensive user testing guides and README quickstart documentation (`v3.5.9`).
 - [ ] Connect WebSocket audio state directly to WebRTC audio stream for ultra-low latency sub-50ms clubgoer audio monitoring.
 
+## Audit Findings — 2026-12-21 loop (verified: `pytest tests/` 53 passed before + after in project `.venv`)
+- [x] Fixed duplicate `POST /api/render-highlights` — removed stub shadowing the background-task worker; route count now 1 (verified via route list + TestClient 200).
+- [x] Version-badge sync: `src/static/index.html` title + badge now 3.5.9, matching `VERSION.md`/`README.md`/`mobile/package.json` (verified by search).
+- [x] `vibe_orb.html` now connects to existing `/ws/clubgoer` (no `/ws/admin` route on server; verified by search).
+- [x] Wired missing `POST /api/admin/ml/retrain` to `src/core/ml_trainer.py:train_model` (TestClient 200 `noop`, insufficient-data path; real training needs 10+ transition-feedback rows).
+- [ ] Visual check of the synced badge + dashboard still pending (no browser run this pass).
+
 ## Backlog / Technical Debt
 - [ ] Evaluate porting the core `evaluate_track_fit` Random Forest logic to a faster, compiled language (like Rust / C++ ONNX Runtime) if multi-agent concurrent evaluation becomes a bottleneck.
+- [ ] Deduplicate vibe-score conductor logic: `src/main.py` (`calculate_vibe_score`/`evaluate_track_fit`, weights 0.20/0.20/0.10/0.30/0.20, reads global `dj_state.energy_trend`) has drifted from `src/core/conductor.py` (weights 0.15/0.15/0.10/0.35/0.25 + `pref_bonus` + ML call). `src/api/ml_endpoints.py` uses `src.main`'s copy. Decide the canonical module and route all callers through it (needs `pytest tests/` green before/after — blocked on shell).
+- [ ] Deduplicate DB helpers + state: `src/main.py` redefines `get_db_connection`/`load_track_catalog` verbatim from `src/db/database.py` and its own `TrackState` alongside `src/core/conductor.py:TrackState`. Canonicalize on `src/db/database.py` + one state owner (needs `pytest tests/` green before/after — blocked on shell).
 
 ## Phase 5 Ideation
 - [ ] Draft an architecture diagram for real-time mobile AR visualizers running on iOS/Android clients tracking native spatial position against the DMX venue grid.

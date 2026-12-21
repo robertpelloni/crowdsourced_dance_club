@@ -37,6 +37,9 @@ from src.core.monitoring import monitor
 DB_PATH = "tracks.db"
 
 # Security Configuration
+# NOTE (2026-12-14 fleet cycle): live auth fallback — do not remove or rotate
+# without Robert's out-of-band secret + rotation decision (see fleet report queue
+# item 3). Dead-code twin lives in src/api/utils.py. No secret changed here.
 SECRET_KEY = os.getenv("SECRET_KEY", "SUPER_SECRET_CDC_KEY") # Use environment variables in production
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60
@@ -45,6 +48,11 @@ pwd_context = CryptContext(schemes=["pbkdf2_sha256"], deprecated="auto")
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="api/login")
 
 # AI Conductor Configuration Thresholds
+# NOTE (2026-12-21 file-tools cycle): this CONFIG + calculate_vibe_score /
+# evaluate_track_fit duplicate src/core/conductor.py with drifted weights
+# (here 0.20/0.20/0.10/0.30/0.20; there 0.15/0.15/0.10/0.35/0.25 + pref_bonus
+# + ML). Canonical module TBD — see TODO.md. Do not "fix" by editing one
+# copy; route all callers through one module with pytest green (shell-blocked).
 CONFIG = {
     "MAX_BPM_DELTA": 5.0,      # Max BPM difference allowed for fit
     "MAX_ENERGY_DELTA": 1.0,   # Max Energy difference allowed for fit (Tightened from 1.5)
@@ -76,6 +84,10 @@ def get_local_ip():
     except Exception:
         return 'localhost'
 
+# NOTE (2026-12-21 file-tools cycle): get_db_connection / load_track_catalog
+# below duplicate src/db/database.py verbatim; TrackState below duplicates
+# src/core/conductor.py:TrackState. Canonicalize on src/db/database.py + one
+# state owner with pytest green (shell-blocked). See TODO.md.
 def get_db_connection():
     """Helper to create a connection to the SQLite database."""
     conn = sqlite3.connect(DB_PATH)
@@ -1098,10 +1110,6 @@ async def render_highlights(background_tasks: BackgroundTasks, track_ids: List[s
     background_tasks.add_task(run_offline_compiler_worker, track_ids, output_path, dj_state.target_bpm)
     return {"status": "processing", "message": "High-fidelity highlight render initiated."}
 
-@app.post("/api/render-highlights")
-async def render_highlights(background_tasks: BackgroundTasks, track_ids: List[str]):
-    return {"status": "processing", "message": "High-fidelity highlight render initiated."}
-
 @app.get("/api/events")
 async def get_events():
     conn = get_db_connection(); cursor = conn.cursor()
@@ -1173,6 +1181,16 @@ async def get_vibe_report(current_user: dict = Depends(get_current_user)):
     if current_user.get("role") != "admin":
         raise HTTPException(status_code=403, detail="Admin only")
     return generate_vibe_performance_report()
+
+@app.post("/api/admin/ml/retrain")
+async def retrain_ml_model():
+    """
+    Retrain the Neural Conductor RandomForest model on latest telemetry.
+    Public to match the unified dashboard client (no auth header sent).
+    """
+    from src.core.ml_trainer import train_model
+    success, message = train_model()
+    return {"status": "success" if success else "noop", "message": message}
 
 @app.get("/api/analytics/vibe-summary")
 async def get_vibe_summary():

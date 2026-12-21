@@ -70,8 +70,8 @@
 
         // --- 3. WebSocket Connection to Engine ---
         // Note: The python conductor usually relays messages, but we will connect directly or via relay.
-        // Assuming the Python FastApi serves at ws://localhost:8000/ws/admin for now to listen to state
-        const ws = new WebSocket(`ws://${window.location.host}/ws/admin`);
+        // The Python FastAPI server exposes /ws/clubgoer (no /ws/admin route).
+        const ws = new WebSocket(`ws://${window.location.host}/ws/clubgoer`);
 
         ws.onopen = () => {
             document.getElementById('status').innerText = 'Connected to Neural Conductor';
