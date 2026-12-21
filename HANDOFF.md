@@ -162,6 +162,14 @@
 - **Live crawl (verified, own uvicorn, stopped by PID):** run 1 short-boot 6 green + 6 slow-boot artifacts (refused/timeout, not app defects); run 2 (60s boot) 6/6 green — `/` 200 71KB, `/catalog`, search, leaderboard, sync-qr, openapi.json. Total 12/12 green. GETs only, no QA rows; port 8000 free after.
 - **Held per ladder:** Edge CDP click-through + Muse.ai sweep proposed (no project tab; external sends need checks + unanimous pass; user tabs untouched). No deploys. Docs-only commit (no version bump; 3.5.9 stands).
 
+## Cycle 2026-12-21 (29m loop continued — dual-agent QA: Edge audit driven, P1 export fixed, docs commit)
+- **Edge CDP (verified, own tabs only, user tabs untouched):** dedicated audit tabs via `--cdp 9222` + `--pin-tab`; title v3.5.9 + full control set; page-load network all 200 (battle/proposals/vibe-summary/search/sync-qr); `errors` + `console` both empty (×2 sessions); favicon 404 trivial. 3 own `:8000` tabs closed via `/json/close` at cleanup; user tabs (Muse, :8888, LiquidGov, meta.ai) verified intact.
+- **Controls with read-back (verified):** search `QA-AUDIT-TEST` → 200 + rendered result; Send HR → `CDC_MAIN` avg 134.0/1 reading; prediction `81.0% ml_random_forest`; analytics/battle (`95.0%`) /visuals (`Status: Active`) Done + outputs read; DAO propose int-155 + vote 1 via UI, then cleaned (0/0/0, 12 tracks).
+- **P1 fixed + verified:** export fake-success alert + worker temp leak + swallowed submodule error (`src/static/index.html` res.ok-gated alerts; `src/main.py` try/finally + hoisted shutil); api slice **17 passed** after fix. Background render completion stays unverified by design (submodule reference-staging only).
+- **Wedges (evidence, app healthy):** 2 `page_wedged` + 1 daemon-10060 + 1 prompt-deadlock, all recovered via fresh tab/session; server 200 throughout. Auth-modal register completion blocked by prompt+wedge combo (real prompt proven = P0 fix holds; roundtrip covered by TestClient).
+- **Muse.ai (blocked, needs Robert):** generic `Muse` tab only, no CDC thread; external send needs checks + unanimous multi-model pass + Robert's go. Nothing posted.
+- **Tree/commit:** `tracks.db` restored (ok, 12 tracks); port 8000 free; server stopped by PID; staging `src/main.py` + `src/static/index.html` + docs.
+
 ## Summary of Progress
 - **Comprehensive User Testing Guide (`USER_TESTING_GUIDE.md`):** Updated to v3.5.9 covering end-to-end user verification across unified sticky navigation, live in-browser audio streaming, transition archetype voting consensus, Infinite Spotify catalog search/import, generative visual synthesis, and system tray management.
 - **README Quickstart Synchronization (`README.md`):** Updated quickstart instructions to highlight the desktop tray controller (`src/tray.py`), single-page command dashboard (`src/static/index.html`), and all active sub-systems.

@@ -1203,14 +1203,18 @@
         }
 
         async function renderHighlights() {
-            alert("Master set highlight compilation queued via background worker. Check static/renders shortly!");
             try {
-                await fetch('/api/render-highlights', {
+                const res = await fetch('/api/render-highlights', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(["track_001", "track_002"])
                 });
-            } catch(e) { console.error(e); }
+                if (res.ok) {
+                    alert("Master set highlight compilation queued via background worker. Check static/renders shortly!");
+                } else {
+                    alert("Highlight render request failed (HTTP " + res.status + "). The offline compiler may be unavailable.");
+                }
+            } catch(e) { console.error(e); alert("Highlight render request failed: network error."); }
         }
 
         async function createProposal() {

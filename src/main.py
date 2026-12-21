@@ -1065,9 +1065,10 @@ def run_offline_compiler_worker(track_ids: List[str], output_path: str, bpm: flo
     if submodule_path not in sys.path:
         sys.path.append(submodule_path)
 
+    import shutil
+    temp_dir = f"temp_render_{int(time.time())}"
     try:
         from autodj.core import compile_master_set
-        import shutil
 
         # Inject ML-based predictive mastering params if available
         if CONFIG.get("NEURAL_CONDUCTOR_ENABLED", True):
@@ -1075,7 +1076,6 @@ def run_offline_compiler_worker(track_ids: List[str], output_path: str, bpm: flo
             # Dummy passing for now, auto_dj.core would need to consume them
 
         # Create a temporary directory for this specific highlight render
-        temp_dir = f"temp_render_{int(time.time())}"
         os.makedirs(temp_dir, exist_ok=True)
 
         for tid in track_ids:
@@ -1101,12 +1101,13 @@ def run_offline_compiler_worker(track_ids: List[str], output_path: str, bpm: flo
         print(f"[AUTO-DJ] Starting high-fidelity highlight render to: {output_path}")
         compile_master_set(args)
 
-        # Cleanup
-        shutil.rmtree(temp_dir)
         print(f"[AUTO-DJ] Render complete and temporary files cleaned: {output_path}")
 
     except Exception as e:
         print(f"[ERROR] Offline compilation failed: {e}")
+    finally:
+        if os.path.isdir(temp_dir):
+            shutil.rmtree(temp_dir, ignore_errors=True)
 
 @app.post("/api/render-highlights")
 async def render_highlights(background_tasks: BackgroundTasks, track_ids: List[str]):
