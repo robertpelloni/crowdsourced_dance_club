@@ -1,5 +1,11 @@
 # HANDOFF.md - v3.5.9 (Comprehensive User Testing Guide & Documentation Synchronization)
 
+## Cycle 2026-12-21 (29m loop — 26/26 crawl green after probe fix; live-server freeze documented; docs commit)
+- **Crawl (verified in-process):** 26 checks, 26 green after correcting one probe-shape bug (`feedback-like` sent `liked`; contract is `is_like` → re-run 200 with write-readback 18→19 rows + QA cleanup 0 remain). 9 GETs 200, auth+bio round-trip, biometrics dual, spotify-import, gov propose/vote, predict, battle, visuals, retrain, render-highlights, WS 447 B frame. QA rows 0 remain; `tracks.db` restored; tree clean except user-owned `report.fleet-draft.md`.
+- **Live-server DOM (blocked, evidence kept):** detached children freeze in this environment (0 CPU across 3 launch methods + trivial sleep test); Start-Job does not survive shell runspaces. Owned strays (21032, 58564, 110160) stopped by PID; port 8000 free. Edge click-through + Muse.ai sweep stay proposed per ladder.
+- **Held per ladder:** no deploys, no external sends (no unanimous multi-model pass), no secrets in repo, standing debt untouched.
+- **Resume:** attended Edge run where detached processes execute; unanimous pass before Muse.ai/deploys.
+
 ## Cycle 2026-12-21 (29m loop — FULL 53/53 green this pass + TestClient behavior verified, docs commit)
 - **Tests (verified this pass, project `.venv` Python 3.12.11):** 5 (units, 180s) + 19 (api/profile/analytics/spotify + governance-cache, 67s) + 13 (fit/crowd/referrals/observability/v032, 31s) + 16 (agents/audio/visuals/ml/multi-venue/neural/rbac, 77s) = **53 passed, 0 failed**. Warnings only: sklearn 1.8.0→1.10.0 pickle + `utcnow()` + httpx/starlette (pre-existing).
 - **Behavior (verified, TestClient in-process):** 6 GETs 200 (incl. `/api/catalog/search`, vibe-summary, proposals, visuals/status); biometrics dual shapes 200; governance propose int `rule_value` + vote `vote_value` 200; predict 200 (correct track-pair shape); battle 200. Interim 404/422 were probe payload bugs, not app defects. QA rows cleaned; `tracks.db` restored via checkout; tree clean except user-owned `report.fleet-draft.md`.
