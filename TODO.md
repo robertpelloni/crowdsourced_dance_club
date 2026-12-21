@@ -16,6 +16,10 @@
 - [x] Synchronize comprehensive user testing guides and README quickstart documentation (`v3.5.9`).
 - [ ] Connect WebSocket audio state directly to WebRTC audio stream for ultra-low latency sub-50ms clubgoer audio monitoring.
 
+## Audit Findings — 2026-12-21 loop (TestClient E2E 32/32 green; browser-DOM + Muse.ai stay proposed)
+- [x] Exhaustive sweep **verified**: 32/32 via TestClient — all GETs, auth + bio round-trip, feedback, biometrics dual shapes, spotify-import, governance propose/vote, ml/predict, battle, visuals, retrain, render-highlights (array payload), WS handshake + frame; QA rows cleaned (0 remain). Interim 422 was script payload bug, not app defect.
+- [ ] Live-browser DOM click-through **blocked** (headless: persistent server denied; agent-browser shell-blocked) + Muse.ai sweep **proposed** (CDP 200, no project tab; external send needs unanimous pass).
+
 ## Audit Findings — 2026-12-21 loop (route manifest + pytest slices green, docs-only gate)
 - [x] Route manifest **verified**: `src/main.py` ~33 routes + `/ws/clubgoer` + 3 routers; dashboard 10/10 nav pills, 20/20 handlers, 18 `fetch()` targets resolve, no orphan fetch. P0 bio + biometrics + governance contracts intact.
 - [x] `pytest` slices **24 passed, 0 failed** (project `.venv`): governance-cache 2 (172s), units 5 (13.6s), api/profile/analytics/spotify 17 (64.8s). Full 53 not re-run (prior 53/53 sliced green).
