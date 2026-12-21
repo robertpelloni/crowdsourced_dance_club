@@ -16,6 +16,11 @@
 - [x] Synchronize comprehensive user testing guides and README quickstart documentation (`v3.5.9`).
 - [ ] Connect WebSocket audio state directly to WebRTC audio stream for ultra-low latency sub-50ms clubgoer audio monitoring.
 
+## Audit Findings — 2026-12-21 loop (route manifest + pytest slices green, docs-only gate)
+- [x] Route manifest **verified**: `src/main.py` ~33 routes + `/ws/clubgoer` + 3 routers; dashboard 10/10 nav pills, 20/20 handlers, 18 `fetch()` targets resolve, no orphan fetch. P0 bio + biometrics + governance contracts intact.
+- [x] `pytest` slices **24 passed, 0 failed** (project `.venv`): governance-cache 2 (172s), units 5 (13.6s), api/profile/analytics/spotify 17 (64.8s). Full 53 not re-run (prior 53/53 sliced green).
+- [ ] Edge CDP click-through + Muse.ai sweep stay **proposed** (CDP 200, no project tab; user tabs untouched; external sends need unanimous pass).
+
 ## Audit Findings — 2026-12-21 loop (P0 fixes TestClient-verified this pass; full pytest env-capped)
 - [x] `GET /api/me` dropped `bio` while `PATCH /api/me` persisted it — fixed 1 line (`src/main.py:read_users_me` now returns `bio`) and **verified**: register 200 → login 200 → PATCH 200 → GET returns `QA BIO` → raw DB `users.bio` = `QA BIO`; QA user deleted (0 remain). Prior TestClient pass also green: biometrics dashboard + legacy shapes 200, proposals int `rule_value` 200, `vote_value` 200.
 - [x] `pytest tests/test_units.py` **5 passed** in project `.venv` (124.95s; one `InconsistentVersionWarning`: model pickled under sklearn 1.8.0, env has 1.10.0 — fallback path works, real retraining recommended).
