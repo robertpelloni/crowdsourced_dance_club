@@ -16,6 +16,10 @@
 - [x] Synchronize comprehensive user testing guides and README quickstart documentation (`v3.5.9`).
 - [ ] Connect WebSocket audio state directly to WebRTC audio stream for ultra-low latency sub-50ms clubgoer audio monitoring.
 
+## Audit Findings — 2026-12-21 loop (FULL suite 53/53 green)
+- [x] Full `pytest tests/` **53 passed, 0 failed** (project `.venv`, three cap-fitting slices: 24 + 13 + 16). Warnings only (sklearn pickle version, `utcnow` deprecation — pre-existing).
+- [ ] Muse.ai sweep + Edge CDP listener crawl stay **proposed** (ladder gates; user tabs untouched).
+
 ## Audit Findings — 2026-12-21 loop (browser render verified + TestClient 32/32; clicks/Muse.ai stay proposed)
 - [x] Real-browser render **verified** (own server + own session): title v3.5.9, 10/10 pills, full control set + live data, 3 screenshots outside repo. Clicks dispatched (Send HR, Test Prediction Done) but outcomes **unverified** (automation-channel wedge on 3rd click); `@ref` click syntax rejected by CLI build. Console errors **unknown**.
 - [ ] Muse.ai sweep **proposed** (no project tab; external send needs unanimous pass).
