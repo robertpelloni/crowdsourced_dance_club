@@ -1,5 +1,12 @@
 # HANDOFF.md - v3.5.9 (Comprehensive User Testing Guide & Documentation Synchronization)
 
+## Cycle 2026-12-21 (29m loop — FULL 53/53 green this pass + TestClient behavior verified, docs commit)
+- **Tests (verified this pass, project `.venv` Python 3.12.11):** 5 (units, 180s) + 19 (api/profile/analytics/spotify + governance-cache, 67s) + 13 (fit/crowd/referrals/observability/v032, 31s) + 16 (agents/audio/visuals/ml/multi-venue/neural/rbac, 77s) = **53 passed, 0 failed**. Warnings only: sklearn 1.8.0→1.10.0 pickle + `utcnow()` + httpx/starlette (pre-existing).
+- **Behavior (verified, TestClient in-process):** 6 GETs 200 (incl. `/api/catalog/search`, vibe-summary, proposals, visuals/status); biometrics dual shapes 200; governance propose int `rule_value` + vote `vote_value` 200; predict 200 (correct track-pair shape); battle 200. Interim 404/422 were probe payload bugs, not app defects. QA rows cleaned; `tracks.db` restored via checkout; tree clean except user-owned `report.fleet-draft.md`.
+- **CDP `:9222` (verified reachable, 200):** generic `Muse` tab at `https://muse.ai/` present, no CDC project-specific thread — Muse.ai sweep stays proposed (external send needs checks + unanimous pass; nothing posted, user tabs untouched). Git `fetch`/`pull --ff-only` clean; submodule `external/auto_dj_script` stays uninitialized reference-staging per scope gate.
+- **Held per ladder:** Edge click-through crawl + Muse.ai sweep proposed; no deploys (need unanimous pass); no secrets in repo (fallback locations only, rotation is Robert's call); standing debt untouched (vibe-score drift, verbatim DB helpers, WebRTC sub-50ms, OLA, AR, Rust port).
+- **Resume:** run Edge attended click-through; commission unanimous multi-model pass before any Muse.ai send or deploy.
+
 ## Cycle 2026-12-21 (29m loop — orphaned-server + zeroed-DB incident caught and fixed)
 - **Incident (found + fixed, verified):** five `Start-Job` uvicorn servers survived job cleanup, orphaned on ports 8017–8021 (proven mine: unique ports chosen this session); worktree `tracks.db` was 0 bytes and locked (`unable to unlink`). Stopped only those 5 PIDs by port ownership (other `python*` processes left untouched), restored `tracks.db` from HEAD via checkout, verified: 200704 bytes, `integrity_check ok`, 12 tracks, 227 users. Lesson: `Stop-Job`/`Remove-Job` does not reliably kill the uvicorn child — future finite runs must `Stop-Process` the server PID explicitly.
 - **Pushed:** `bf50e2f` (full-suite 53/53 evidence) before the incident; this entry goes in the next docs commit.
