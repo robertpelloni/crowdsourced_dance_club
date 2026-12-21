@@ -1,5 +1,9 @@
 # HANDOFF.md - v3.5.9 (Comprehensive User Testing Guide & Documentation Synchronization)
 
+## Cycle 2026-12-21 (29m loop — orphaned-server + zeroed-DB incident caught and fixed)
+- **Incident (found + fixed, verified):** five `Start-Job` uvicorn servers survived job cleanup, orphaned on ports 8017–8021 (proven mine: unique ports chosen this session); worktree `tracks.db` was 0 bytes and locked (`unable to unlink`). Stopped only those 5 PIDs by port ownership (other `python*` processes left untouched), restored `tracks.db` from HEAD via checkout, verified: 200704 bytes, `integrity_check ok`, 12 tracks, 227 users. Lesson: `Stop-Job`/`Remove-Job` does not reliably kill the uvicorn child — future finite runs must `Stop-Process` the server PID explicitly.
+- **Pushed:** `bf50e2f` (full-suite 53/53 evidence) before the incident; this entry goes in the next docs commit.
+
 ## Cycle 2026-12-21 (29m loop — FULL suite 53/53 green across slices, docs-only gate)
 - **Full suite (verified this pass, project `.venv`, cap-fitting slices):** 24 (governance-cache 2 + units 5 + api/profile/analytics/spotify 17) + 13 (fit/crowd/referrals/observability/v032, 522s) + 16 (agents/audio-stream/visuals/ml-endpoints/multi-venue/neural/rbac, 380s) = **53 passed, 0 failed**. Only warnings: sklearn 1.8.0→1.10.0 pickle + `utcnow()` deprecation (both pre-existing, documented).
 - **Held per ladder:** Muse.ai sweep proposed (no project tab; external send needs unanimous pass); Edge CDP listener crawl proposed (no WS tool; user tabs untouched throughout).
