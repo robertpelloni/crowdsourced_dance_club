@@ -16,6 +16,10 @@
 - [x] Synchronize comprehensive user testing guides and README quickstart documentation (`v3.5.9`).
 - [ ] Connect WebSocket audio state directly to WebRTC audio stream for ultra-low latency sub-50ms clubgoer audio monitoring.
 
+## Audit Findings — 2026-12-21 loop (browser render verified + TestClient 32/32; clicks/Muse.ai stay proposed)
+- [x] Real-browser render **verified** (own server + own session): title v3.5.9, 10/10 pills, full control set + live data, 3 screenshots outside repo. Clicks dispatched (Send HR, Test Prediction Done) but outcomes **unverified** (automation-channel wedge on 3rd click); `@ref` click syntax rejected by CLI build. Console errors **unknown**.
+- [ ] Muse.ai sweep **proposed** (no project tab; external send needs unanimous pass).
+
 ## Audit Findings — 2026-12-21 loop (TestClient E2E 32/32 green; browser-DOM + Muse.ai stay proposed)
 - [x] Exhaustive sweep **verified**: 32/32 via TestClient — all GETs, auth + bio round-trip, feedback, biometrics dual shapes, spotify-import, governance propose/vote, ml/predict, battle, visuals, retrain, render-highlights (array payload), WS handshake + frame; QA rows cleaned (0 remain). Interim 422 was script payload bug, not app defect.
 - [ ] Live-browser DOM click-through **blocked** (headless: persistent server denied; agent-browser shell-blocked) + Muse.ai sweep **proposed** (CDP 200, no project tab; external send needs unanimous pass).
