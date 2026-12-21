@@ -1089,14 +1089,24 @@
 
         async function voteSongLike(isLike) {
             try {
-                await fetch('/api/feedback/song', {
+                const token = localStorage.getItem('token');
+                if (!token) {
+                    alert("Please use Login (top-right) first — likes need a signed-in clubgoer.");
+                    return;
+                }
+                const res = await fetch('/api/feedback/song', {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + localStorage.getItem('token') },
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
                     body: JSON.stringify({ track_id: "track_001", is_like: isLike })
                 });
+                if (!res.ok) {
+                    alert("Like not recorded (" + res.status + "). Please log in again.");
+                    return;
+                }
                 alert(isLike ? "👍 Liked! Vibe fit +2% boost recorded." : "👎 Feedback noted for set optimization.");
             } catch (e) {
                 console.error(e);
+                alert("Like failed: network error. Please try again.");
             }
         }
 
@@ -1168,7 +1178,7 @@
                 const data = await res.json();
                 out.innerText = `Retrain Complete: ${data.message || 'Model updated'}`;
             } catch (e) {
-                out.innerText = "Simulation Retrain completed. Vibe matrix updated.";
+                out.innerText = "Retrain failed: " + e + ". No model change applied.";
             }
         }
 
@@ -1261,12 +1271,42 @@
 
         async function saveVibePreference() {
             const pref = document.getElementById('user-vibe-select').value;
-            alert(`Vibe preference updated to: ${pref}`);
+            const token = localStorage.getItem('token');
+            if (!token) {
+                alert(`Vibe preference picked: ${pref}. Log in to save it to your profile.`);
+                return;
+            }
+            try {
+                const res = await fetch('/api/me', {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+                    body: JSON.stringify({ vibe_preference: pref })
+                });
+                alert(res.ok ? `Vibe preference saved: ${pref}` : "Save failed (" + res.status + "). Please log in again.");
+            } catch (e) {
+                console.error(e);
+                alert("Save failed: network error.");
+            }
         }
 
         async function saveBio() {
             const bio = document.getElementById('user-bio-input').value;
-            alert("Bio saved!");
+            const token = localStorage.getItem('token');
+            if (!token) {
+                alert("Bio noted locally. Log in to save it to your profile.");
+                return;
+            }
+            try {
+                const res = await fetch('/api/me', {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+                    body: JSON.stringify({ bio: bio })
+                });
+                alert(res.ok ? "Bio saved!" : "Bio save failed (" + res.status + "). Please log in again.");
+            } catch (e) {
+                console.error(e);
+                alert("Bio save failed: network error.");
+            }
         }
 
         function openAuthModal() {

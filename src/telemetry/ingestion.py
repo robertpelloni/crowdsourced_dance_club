@@ -1,6 +1,6 @@
 import asyncio
 import logging
-from typing import Dict, List
+from typing import Any, Dict, List
 from collections import deque
 from datetime import datetime, timedelta
 
@@ -34,16 +34,28 @@ class BiometricAggregator:
         total = sum(bpm for _, bpm in self.readings)
         self.current_average_bpm = total / len(self.readings)
 
-        # Determine if there's a significant spike (e.g., > 20% above baseline)
+        # Peak-mode spike threshold: code uses >20% above baseline.
+        # NOTE (2026-12-13 fleet cycle): MEMORY.md says ">15% above baseline".
+        # Do not change this factor without owner decision + test update —
+        # no test currently covers is_spiking (read-verified), shell was
+        # unavailable to run pytest. See fleet report queue item.
         if self.current_average_bpm > (self.baseline_bpm * 1.20):
             self.is_spiking = True
         else:
             self.is_spiking = False
 
-# Global aggregators per venue
-venue_biometrics: Dict[int, BiometricAggregator] = {}
+# Global aggregators per venue (int legacy ids and str ids like "CDC_MAIN")
+venue_biometrics: Dict[Any, BiometricAggregator] = {}
 
-def get_venue_aggregator(venue_id: int) -> BiometricAggregator:
-    if venue_id not in venue_biometrics:
-        venue_biometrics[venue_id] = BiometricAggregator()
-    return venue_biometrics[venue_id]
+def get_venue_aggregator(venue_id: Any) -> BiometricAggregator:
+    # Normalize numeric strings ("1") to int 1 so the legacy int route and the
+    # new str route share one bucket; non-numeric ids ("CDC_MAIN") stay as-is.
+    key: Any = venue_id
+    if isinstance(key, str):
+        try:
+            key = int(key)
+        except ValueError:
+            pass
+    if key not in venue_biometrics:
+        venue_biometrics[key] = BiometricAggregator()
+    return venue_biometrics[key]

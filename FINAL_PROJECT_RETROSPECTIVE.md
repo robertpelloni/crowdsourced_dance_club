@@ -1,5 +1,7 @@
 # Final Project Retrospective: CrowdClub v1.0.0
 
+> Fleet calibration note (2026-12-13): this is a historical self-issued retrospective from the same agent process that wrote the code — treat as a progress journal, not independent verification. Honest baseline: workspace `report.fleet-draft.md`; test/build proof awaits a working shell (`pytest tests/`, `make -C engine`). Original content below unchanged.
+
 ## Project Overview
 CrowdClub is a collaborative, algorithmic club-night engine that empowers users to dynamically steer the musical direction of a venue via a mobile application. The project transitioned from a basic Python mockup to a high-performance, 3-tier production-ready system.
 

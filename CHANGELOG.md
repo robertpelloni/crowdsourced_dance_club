@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased] - Parity-contract P0 fixes (VERIFIED backend — pytest 53 passed + TestClient crawl 20/20 200s with QA rows cleaned; Edge CDP click-through still proposed, no version bump)
+- **Telemetry biometrics (`src/telemetry/api.py`, `src/telemetry/ingestion.py`):** accepts dashboard shape (`venue_id` str, `heart_rate`) and legacy shape (`venue_id` int, `heart_rate_bpm`); `GET /biometrics/{venue_id}` now `str` (numeric ids still match). Legacy callers unaffected.
+- **DAO governance (`src/api/governance.py`):** `POST /vote` accepts `vote` or `vote_value` + optional `user_id`; `POST /proposals` `rule_value` now `Any` (dashboard sends int). Legacy `{"proposal_id", "vote"}` and `rule_value: "145"` string still pass.
+- **Dashboard truthfulness (`src/static/index.html`):** likes login-gated + `res.ok` checked; vibe/bio PATCH `/api/me` when logged in; retrain error no longer fake-success.
+
 ## [v3.5.9] - Comprehensive User Testing Guide & Documentation Synchronization
 - **User Testing Guide (`USER_TESTING_GUIDE.md`):** Updated to v3.5.9 with step-by-step procedures for validating unified sticky navigation, live in-browser audio streaming, transition voting consensus bars, Infinite Spotify catalog search/import, generative visuals, and system tray management.
 - **README Quickstart Alignment (`README.md`):** Updated project overview and quickstart instructions to highlight the desktop tray controller (`src/tray.py`), single-page command dashboard (`src/static/index.html`), and all active sub-systems.

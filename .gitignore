@@ -9,3 +9,9 @@ __pycache__/
 # C++ Build Artifacts
 engine/obj/
 engine/cdc_engine
+
+# Agent loop artifacts (not project files — see README "Reality check")
+bypass*.txt
+bypass.sh
+trigger2
+exit_loop.txt

@@ -1,5 +1,7 @@
 # Staging Validation Report - v0.5.2
 
+> Fleet calibration note (2026-12-13): historical self-issued report from the same agent process that wrote the code — treat as a progress journal, not independent verification. Honest baseline: workspace `report.fleet-draft.md`; test/build proof awaits a working shell (`pytest tests/`, `make -C engine`). Original content below unchanged.
+
 ## Executive Summary
 The staging deployment pipeline and automated validation flow have been successfully completed. The application demonstrated robust performance across multi-tier interactions, including authentication, real-time synchronization, and community growth mechanics.
 

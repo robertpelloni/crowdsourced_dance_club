@@ -7,6 +7,11 @@ from fastapi import HTTPException, status, Depends
 from fastapi.security import OAuth2PasswordBearer
 from src.db.database import get_db_connection
 
+# NOTE (2026-12-14 fleet cycle): auth in this module appears to be dead code —
+# no importer of src.api.utils found (read-verified); live auth path is
+# src/main.py (SECRET_KEY fallback + create_access_token + get_current_user).
+# Do not remove or "unify" without owner secret/rotation decision — see fleet
+# report queue item 3.
 SECRET_KEY = os.getenv("SECRET_KEY")
 if not SECRET_KEY:
     # Fallback for development only. Production must set this environment variable.

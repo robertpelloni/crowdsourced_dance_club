@@ -1,5 +1,5 @@
 CXX = g++
-CXXFLAGS = -std=c++11 -Iinclude -I/usr/include/nlohmann -I/usr/include/libftdi1
+CXXFLAGS = -std=c++20 -Iinclude -I/usr/include/nlohmann -I/usr/include/libftdi1
 LDFLAGS = -lportaudio -lwebsockets -lsndfile -lSoundTouch -lm -lftdi1
 
 SRC_DIR = src

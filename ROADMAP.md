@@ -29,3 +29,9 @@
   - Desktop System Tray Icon controller (`src/tray.py`) with process management and server logs.
   - Introduce the CDC DAO governance structure for macro-venue rules (`src/api/governance.py`).
   - Deploy secondary AI DJ agents with distinct stylistic archetypes for live "DJ Battles."
+
+## Portfolio Tiers (this repo; single-project workspace)
+- **Tier 1 (Core):** `src/main.py` FastAPI brain + `src/static/index.html` command dashboard + vibe-score/conductor path (`src/core/conductor.py`, `src/ml/neural_conductor.py`, `src/api/ml_endpoints.py`).
+- **Tier 2 (Supporting):** telemetry/biometrics (`src/telemetry/`), DAO governance (`src/api/governance.py`), analytics (`src/api/analytics.py`), generative visuals, Spotify import, agent battles, tray controller (`src/tray.py`), mobile app (`mobile/`), Vibe Orb (`src/static/vibe_orb.html`).
+- **Tier 3 (Long-horizon, keep warm):** WebRTC sub-50ms audio (`TODO.md`), OLA WebSocket proxy for `dmx_controller.cpp`, mobile AR visualizers, Rust/C++ ONNX conductor port.
+- **Scope gate:** `external/auto_dj_script` is reference-staging only (pinned submodule reference; no build cycles) until Robert lifts the hold.

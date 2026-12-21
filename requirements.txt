@@ -10,5 +10,10 @@ passlib[bcrypt]
 python-multipart
 scikit-learn
 pandas
+joblib
 redis
 locust
+# Optional: real Spotify catalog search + BPM analysis.
+# Code degrades to mocks without these (see src/core/spotify_integration.py).
+# spotipy
+# librosa

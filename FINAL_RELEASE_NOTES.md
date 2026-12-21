@@ -1,4 +1,7 @@
 # Crowdsourced Dance Club (CDC) - v2.1.0 "Professional Analytics"
+
+> Fleet calibration note (2026-12-13): this is a historical self-issued release note from the same agent process that wrote the code — treat as a progress journal, not independent verification. Honest baseline: workspace `report.fleet-draft.md`; test/build proof awaits a working shell (`pytest tests/`, `make -C engine`). Original content below unchanged.
+
 ## Launch Readiness Summary
 
 This v2.1.0 release focuses on professional-grade user management and personalized analytics, empowering both administrators and clubgoers with deep insights into their impact on the venue vibe.

@@ -6,6 +6,10 @@ from collections import Counter
 from src.db.database import get_db_connection, load_track_catalog
 
 # AI Conductor Configuration Thresholds
+# NOTE (2026-12-21 file-tools cycle): this CONFIG + calculate_vibe_score /
+# evaluate_track_fit duplicate src/main.py with drifted weights (see note
+# there). Canonical module TBD — see TODO.md. Do not edit one copy alone;
+# unify with pytest green (shell-blocked).
 CONFIG = {
     "MAX_BPM_DELTA": 5.0,      # Max BPM difference allowed for fit
     "MAX_ENERGY_DELTA": 1.0,   # Max Energy difference allowed for fit

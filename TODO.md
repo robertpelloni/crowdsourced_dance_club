@@ -16,6 +16,19 @@
 - [x] Synchronize comprehensive user testing guides and README quickstart documentation (`v3.5.9`).
 - [ ] Connect WebSocket audio state directly to WebRTC audio stream for ultra-low latency sub-50ms clubgoer audio monitoring.
 
+## Audit Findings — 2026-12-21 loop (parity-contract P0 fixes, runtime unverified — shell blocked)
+- [x] P0 fixed (unverified): `POST /api/telemetry/biometrics` now accepts dashboard shape (`venue_id` str, `heart_rate` + extras) and legacy shape (`venue_id` int, `heart_rate_bpm`) — `src/telemetry/api.py:9-18`, `src/telemetry/ingestion.py:50`. Was 422 on every Send HR click.
+- [x] P0 fixed (unverified): `POST /api/governance/vote` now accepts `vote` or `vote_value` + optional `user_id` (`src/api/governance.py:74-78`); `POST /api/governance/proposals` `rule_value` now `Any` (dashboard sends int 155). Was 422 on every DAO vote/propose.
+- [x] Zero-ambiguity UI (unverified): `voteSongLike` now requires login token and checks `res.ok` truthfully; `saveVibePreference`/`saveBio` PATCH `/api/me` when logged in instead of fake alerts; `retrainModel` error path reports failure instead of fake success (`src/static/index.html`).
+- [x] `pytest tests/` **53 passed** in project `.venv` (Python 3.12.11, verified this pass); system Python 3.15.3 cannot collect (18 collection errors — missing deps, not a code signal).
+- [x] TestClient round-trip **verified**: 12 GETs + 8 POSTs all 200 (biometrics dashboard + legacy shapes, proposals int `rule_value`, vote `vote_value`, predict, retrain, battle, visuals trigger); QA rows cleaned (0 remain). Full backend crawl green this pass.
+- [ ] Edge CDP `:9222` interactive click-through still **proposed** (endpoint reachable; no Muse.ai project tab; needs attended session — do not drive the user's tabs autonomously).
+
+## Audit Findings — 2026-12-21 loop (file-tools only; read-verified, runtime unverified)
+- [x] Single-page audit: 10/10 nav pills resolve (`src/static/index.html:481-490` → ids at 497,528,625,676,706,743,769,801,823,866); 19 unique `onclick` handlers all resolve to `function` defs (`index.html:1009-1340` + `adjustAudioVolume:1135`); tooltips on every card. Runtime click-through still **proposed**.
+- [x] Fetch-to-route match: dashboard `fetch()` calls all resolve — `/api/catalog/search:550`, `/api/catalog/spotify-import:577`, `/api/feedback/song:720`, `/api/telemetry/biometrics` (router `src/telemetry/api.py:14`), `/api/admin/ml/retrain:1185`, `/api/ml/predict` (router `src/api/ml_endpoints.py:13`), `/api/render-highlights:1104`, `/api/governance/proposals|/vote` (router `src/api/governance.py:32,54,78`), `/api/agents/battle:774`, `/api/visuals/status|/trigger:753,758`, `/api/analytics/vibe-summary:1195`. No orphan fetch found.
+- [x] Vision-vs-code: no new gaps; standing debt only (vibe-score duplication, DB helpers, biometric note, WebRTC vs OLA, AR, Rust port) already in backlog below.
+
 ## Audit Findings — 2026-12-21 loop (verified: `pytest tests/` 53 passed before + after in project `.venv`)
 - [x] Fixed duplicate `POST /api/render-highlights` — removed stub shadowing the background-task worker; route count now 1 (verified via route list + TestClient 200).
 - [x] Version-badge sync: `src/static/index.html` title + badge now 3.5.9, matching `VERSION.md`/`README.md`/`mobile/package.json` (verified by search).

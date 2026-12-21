@@ -3,7 +3,7 @@ import uuid
 import time
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
-from typing import List, Dict, Optional
+from typing import Any, List, Dict, Optional
 from src.db.database import get_db_connection
 
 router = APIRouter(prefix="/api/governance", tags=["Governance"])
@@ -27,7 +27,7 @@ class ProposalCreate(BaseModel):
     title: str
     description: str
     rule_type: str # e.g., 'bpm_cap', 'genre_lock'
-    rule_value: str
+    rule_value: Any # dashboard sends int (e.g. 155); legacy sends str
 
 @router.post("/proposals")
 async def create_proposal(proposal: ProposalCreate):
@@ -73,11 +73,21 @@ async def list_proposals():
 
 class ProposalVote(BaseModel):
     proposal_id: str
-    vote: int # 1 for yes, -1 for no
+    vote: Optional[Any] = None # 1 for yes, -1 for no (legacy name)
+    vote_value: Optional[Any] = None # dashboard name (`voteProposal` in index.html)
+    user_id: Optional[Any] = None # dashboard sends "user_dao"; legacy omits
 
 @router.post("/vote")
 async def vote_on_proposal(vote: ProposalVote):
     """Vote on an active macro-rule proposal."""
+    raw = vote.vote if vote.vote is not None else vote.vote_value
+    try:
+        vote_int = int(raw)
+    except (TypeError, ValueError):
+        raise HTTPException(status_code=422, detail="vote or vote_value (1/-1) is required")
+    if vote_int not in (1, -1):
+        raise HTTPException(status_code=422, detail="vote must be 1 or -1")
+    voter = str(vote.user_id) if vote.user_id is not None else "mock_user"
     conn = get_db_connection()
     cursor = conn.cursor()
 
@@ -92,7 +102,7 @@ async def vote_on_proposal(vote: ProposalVote):
         cursor.execute('''
             INSERT INTO governance_votes (proposal_id, user_id, vote_value, timestamp)
             VALUES (?, ?, ?, ?)
-        ''', (vote.proposal_id, "mock_user", vote.vote, time.time()))
+        ''', (vote.proposal_id, voter, vote_int, time.time()))
         conn.commit()
     except sqlite3.IntegrityError:
         conn.close()
