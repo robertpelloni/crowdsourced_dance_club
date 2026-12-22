@@ -1,5 +1,11 @@
 # HANDOFF.md - v3.5.9 (Comprehensive User Testing Guide & Documentation Synchronization)
 
+## Cycle 2026-12-22 (/loop — escalated shell; FULL 53/53 + TestClient 21/21 green, committed + pushed f654442)
+- **Tests (verified this pass, project `.venv` Python 3.12.11):** units 5 (114s) + api/profile/analytics/spotify/governance-cache 19 (240s) + fit/crowd/referrals/observability/v032 13 (231s) + agents/audio/visuals/ml/multi-venue/neural/rbac 16 (72s) = **53 passed, 0 failed**. Warnings only (sklearn pickle, `utcnow`, httpx/starlette — pre-existing).
+- **Behavior (verified, TestClient 21/21):** 8 GETs 200, auth+bio roundtrip, biometrics dual, propose+vote, predict, battle, visuals trigger, retrain, render-highlights, feedback like. One interim FAIL was a probe payload bug, fixed green — not an app defect. QA rows cleaned, `tracks.db` restored via checkout.
+- **Live-server DOM crawl (blocked, fresh evidence):** escalated uvicorn froze ~0.02 CPU/90s; stray stopped, port 8000 free. Needs attended session.
+- **Muse.ai sweep proposed** (no CDC project thread; needs unanimous pass + Robert go). **Git:** `f654442` pushed, in sync; submodule stays reference-staging.
+
 ## Cycle 2026-12-22 (/loop 29m — file-tools + web_fetch; shell refused, no CDC server, docs recorded)
 - **Read-verified, no code edits:** 10/10 nav pills resolve (`src/static/index.html:481-490`); P0 bio GET/PATCH (`src/main.py:640-657`), dual-shape biometrics (`src/telemetry/api.py:10-35`), governance Any rule_value + vote/vote_value (`src/api/governance.py:26-30,74-89`), real login/register + token store (`index.html:1341-1384`). `VERSION.md` 3.5.9 holds.
 - **Verified with evidence:** CDP `:9222` 200 Edge 159.0.4402.70 (generic `Muse` at `https://muse.ai/` + infra tabs, no CDC project thread — Muse.ai sweep proposed, nothing posted, user tabs untouched). `:8000/openapi.json` refused 10061 — no CDC server running.
