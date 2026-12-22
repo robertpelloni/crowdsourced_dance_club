@@ -1,5 +1,12 @@
 # HANDOFF.md - v3.5.9 (Comprehensive User Testing Guide & Documentation Synchronization)
 
+## Cycle 2026-12-22 (/loop — LIVE SERVER + EDGE CDP AUDIT CRAWL green, committed + pushed)
+- **Live server (in-process uvicorn thread, NEW method — detached children freeze, in-process works):** booted to `:8000/openapi.json` 200.
+- **Edge CDP audit tab (dedicated tab, user tabs untouched):** 72 CDP events on load — **zero console errors, zero page exceptions, zero network failures**; one `Log.entryAdded` error appeared once and did not reproduce on an identical second load (P2 transient). Title v3.5.9, 10/10 pills, 31 onclick controls render.
+- **Real control dispatch in the live page:** search + Send HR + Test Prediction + DJ Battle all dispatched via `Runtime.evaluate` with zero post-click console errors/exceptions; Send HR read back on server (`134.0 avg / 1 reading / spiking:true`).
+- **HTTP route + control crawl 9 GETs + 7 writes, all 200** (catalog, search, vibe-summary, proposals, visuals-status, vibe_orb, sync-qr, register/login/PATCH/GET bio `QA LIVE`, biometrics, propose int + vote_value, battle). QA rows cleaned (0 remain), `tracks.db` restored via checkout — **30/31 green**, sole non-green the non-reproducing log entry.
+- **Muse.ai internal-browser sweep stays proposed:** no CDC project thread exists and external sends need checks + unanimous multi-model pass + Robert's go per ladder. Cross-check: TestClient 21/21 + live 30/31 agree; no `localhost` leak possible (server bound 127.0.0.1, tab drove the same origin).
+
 ## Cycle 2026-12-22 (/loop — escalated shell; FULL 53/53 + TestClient 21/21 green, committed + pushed f654442)
 - **Tests (verified this pass, project `.venv` Python 3.12.11):** units 5 (114s) + api/profile/analytics/spotify/governance-cache 19 (240s) + fit/crowd/referrals/observability/v032 13 (231s) + agents/audio/visuals/ml/multi-venue/neural/rbac 16 (72s) = **53 passed, 0 failed**. Warnings only (sklearn pickle, `utcnow`, httpx/starlette — pre-existing).
 - **Behavior (verified, TestClient 21/21):** 8 GETs 200, auth+bio roundtrip, biometrics dual, propose+vote, predict, battle, visuals trigger, retrain, render-highlights, feedback like. One interim FAIL was a probe payload bug, fixed green — not an app defect. QA rows cleaned, `tracks.db` restored via checkout.
