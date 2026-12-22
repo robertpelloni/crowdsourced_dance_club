@@ -549,6 +549,7 @@
                         </div>
                         <input type="range" id="audio-volume-slider" min="0" max="1" step="0.05" value="0.7" style="width: 70px;" oninput="adjustAudioVolume(this.value)" title="Volume">
                         <button id="toggle-audio-btn" class="btn btn-sm btn-cyan" onclick="toggleAudioMonitor()">▶ Listen Live</button>
+                        <button id="check-webrtc-btn" class="btn btn-sm" onclick="checkWebRTCAudio()" title="Check ultra-low-latency audio status">Check ultra-low-latency</button>
                     </div>
                 </div>
 
@@ -1146,6 +1147,30 @@
             const player = document.getElementById('live-audio-player');
             if (player) {
                 player.volume = parseFloat(val);
+            }
+        }
+
+        async function checkWebRTCAudio() {
+            const status = document.getElementById('audio-monitor-status');
+            const browserReady = (typeof RTCPeerConnection !== 'undefined');
+            try {
+                const res = await fetch('/api/audio/webrtc-config');
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const cfg = await res.json();
+                if (cfg.enabled && browserReady) {
+                    status.innerText = 'Ultra-low-latency ready via ' + cfg.signaling;
+                    status.style.color = 'var(--accent-green)';
+                } else if (!browserReady) {
+                    status.innerText = 'Standard-latency WAV active; this browser lacks WebRTC peer support';
+                    status.style.color = 'var(--text-muted)';
+                } else {
+                    const hint = cfg.next_step ? ' — enable via ' + cfg.next_step : '';
+                    status.innerText = 'Standard-latency WAV active; ' + (cfg.reason || 'WebRTC not deployed yet') + hint;
+                    status.style.color = 'var(--text-muted)';
+                }
+            } catch (e) {
+                status.innerText = 'Latency check failed: ' + e.message + '; WAV fallback still available';
+                status.style.color = 'var(--accent-magenta)';
             }
         }
 

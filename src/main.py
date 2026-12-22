@@ -1049,6 +1049,16 @@ async def websocket_endpoint(websocket: WebSocket, token: Optional[str] = None):
                 print(f"[ADMIN] Requested genre shift to: {genre}")
                 await websocket.send_json({"type": "ADMIN_SUCCESS", "message": f"Vibe shifting to {genre}."})
 
+            elif action in ("webrtc-offer", "webrtc-answer", "webrtc-ice"):
+                # Signaling contract stub (additive): aiortc SDP exchange will land here.
+                # Until then, answer truthfully and keep the WAV fallback as the active path.
+                await websocket.send_json({
+                    "type": "WEBRTC_NOT_DEPLOYED",
+                    "action": action,
+                    "fallback": "/api/audio/stream",
+                    "config": "/api/audio/webrtc-config",
+                })
+
             else:
                 await websocket.send_json({"type": "ERROR", "message": f"Unknown action: {action}"})
 
@@ -1214,6 +1224,26 @@ async def get_track_streaming_links(track_id: str):
     if not track:
         raise HTTPException(status_code=404, detail="Track not found")
     return get_streaming_links(track["title"], track["artist"])
+
+@app.get("/api/audio/webrtc-config")
+async def webrtc_audio_config():
+    """
+    Ultra-low-latency audio hook (additive, no behavior change).
+    Reports WebRTC signaling readiness; the HTTP WAV stream stays the active path
+    until a real peer-connection + signaling deployment lands.
+    """
+    return {
+        "enabled": False,
+        "reason": "WebRTC peer connection not deployed; HTTP WAV fallback active",
+        "signaling": "/ws/clubgoer",
+        "signaling_messages": ["webrtc-offer", "webrtc-answer", "webrtc-ice"],
+        "ice_servers": [{"urls": ["stun:stun.l.google.com:19302"]}],
+        "audio": {"echoCancellation": True, "noiseSuppression": True, "sampleRate": 48000},
+        "http_fallback": "/api/audio/stream",
+        "target_latency_ms": 50,
+        "next_step": "aiortc peer connection + SDP exchange over /ws/clubgoer; needs pytest + browser verification",
+    }
+
 
 @app.get("/api/audio/stream")
 async def live_audio_stream():
