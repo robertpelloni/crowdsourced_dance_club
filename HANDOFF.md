@@ -1,5 +1,32 @@
 # HANDOFF.md - v3.5.9 (Comprehensive User Testing Guide & Documentation Synchronization)
 
+## Cycle 2026-12-22 (/loop 29m — escalated shell; FULL 53/53 + TestClient 14/14 + live Edge audit green, committed + pushed)
+- **Tests (verified this pass, project `.venv` Python 3.12.11):** units 5 + api/profile/analytics/spotify/governance-cache 19 + fit/crowd/referrals/observability/v032 13 + agents/audio/visuals/ml/multi-venue/neural/rbac 16 = **53 passed, 0 failed**. Warnings only (sklearn 1.8.0→1.10.0 pickle, `utcnow`, httpx/starlette — pre-existing).
+- **Behavior (verified, TestClient in-process 14/14):** register → login → PATCH/GET bio `QA BIO`; biometrics dashboard + legacy shapes; propose (int `rule_value`) + vote (`vote_value`); predict, battle, visuals trigger, retrain, feedback; render-highlights JSON-array 200 (prior 422 was probe-shape bug — endpoint takes `List[str]`). QA rows cleaned (governance 0, qa user 0, 1 orphan song_feedback deleted).
+- **Live Edge audit (verified, own server 127.0.0.1:8002 + isolated agent-browser session, user tabs untouched):** dashboard v3.5.9 + 10/10 pills live; Send HR click → POST biometrics 200 + server read-back `134.0 avg / 1 reading / spiking:true`; Test Prediction click → POST ml/predict 200; mobile 390px reload renders; console + page errors empty; all tracked API fetches 200, zero failures. One daemon-10060 wedge recovered via reload; 13 orphan chrome PIDs stopped by exact PID.
+- **Ports:** `:8000` = unrelated Omnifeed, `:8001` = unrelated go-casino.exe (bobcoin) — both pre-existing, untouched; audits ran on free `:8002`, stopped after, ports left as found.
+- **Muse.ai sweep stays proposed:** no CDC project thread on `:9222`; external send needs checks + unanimous multi-model pass + Robert's go; no other-model tool exists in this session. Nothing posted.
+- **Git:** fetch/pull clean, in sync; stale local branches carry 0 unique commits (nothing stranded); submodule reference-staging (clone refused: non-empty dir). `tracks.db` restored via checkout after backup to `$env:TEMP\cdc-tracks-backup` (reversible). `?? report.fleet-draft.md` untouched (user property).
+- **Secrets hygiene:** locations only (`src/main.py:40-43`, `src/api/utils.py:15-18`, `DEPLOY.md:45,76`); rotation is Robert's call. Standing debt unchanged.
+- **Resume:** WebRTC sub-50ms stub, OLA proxy, AR, Rust port, auth-modal browser completion (prompt wedges renderer; covered server-side). Muse.ai sweep needs Robert's thread + go.
+
+## Cycle 2026-12-22 (/loop continuation — runtime proof attempted: shell refused, CDP re-verified, no CDC thread, docs recorded)
+- **Shell (one probe, not retried):** `muse.powershell` refused (`sandbox enforcement unavailable: windows_elevated setup_required`) — `pytest`, server start, git/submodule sync, commits/pushes all blocked; no green checks, no commit/push per ladder.
+- **CDP + server probes (via `web_fetch`):** `:9222/json/version` 200 Edge 159.0.4402.70 (cache hit); `:9222/json/list` 200, generic `Chat — Bobbi` thread only, no CDC project thread — Muse.ai sweep stays proposed (CDC-thread-only; nothing posted, user tabs untouched); `:8000/openapi.json` refused 10061 (no CDC server), so Edge full-route crawl with read-back stays proposed.
+- **File-tools manifest stands:** 34 REST + 1 WS + 6 router endpoints; 21 fetch lines → 17 targets, 0 orphan; no new gaps; no code edits. Secrets locations only. Deltas in `TODO.md`.
+
+## Cycle 2026-12-22 (/loop continuation — full route manifest + fetch cross-check + gap extraction, file-tools only, docs recorded)
+- **Route manifest read-verified, no code edits:** `src/main.py` 34 REST + 1 WS (`:542-1303` + `/ws/clubgoer` `:806`) + 6 router endpoints (governance ×3, ml ×1, telemetry ×2).
+- **Fetch-to-route 21 lines → 17 targets, 0 orphan** (`src/static/index.html:1032-1446` → `main.py` + routers); dashboard never GETs `/api/visuals/status` (`:760`, read-only note). Controls: 25 onclick sites → 21 `function` defs; 14 tooltips; 10/10 pills resolve (497/528/626/677/707/744/770/802/824/867). WS single surface holds; `VERSION.md` 3.5.9.
+- **Gap extraction, no new gaps:** vibe-score drift + verbatim DB helpers + dual TrackState (NOTE-guarded, queued); auth fallbacks locations only; WebRTC stub, OLA, AR, Rust port in backlog.
+- **Blocked per ladder:** shell refused, so `pytest`, Edge click-through with read-back, git/submodule sync, commits/pushes, deploys, Muse.ai sweep stay proposed. Secrets locations only; rotation is Robert's call. Deltas in `TODO.md`.
+
+## Cycle 2026-12-22 (/loop 29m — file-tools + web_fetch; shell refused, CDP 200, :8000 refused, docs recorded)
+- **Read-verified, no code edits:** 10/10 nav pills (`src/static/index.html:481-490`) resolve; P0 intact (bio GET/PATCH, dual-shape biometrics `src/telemetry/api.py`, governance vote/vote_value + Any rule_value `src/api/governance.py`); `VERSION.md` 3.5.9 holds; single-project workspace, submodule reference-staging.
+- **Verified with evidence:** CDP `:9222/json/version` 200 Edge 159.0.4402.70; `:9222/json/list` 200 with generic `Chat — Bobbi` at muse.ai plus infra tabs (:5190, :9120, :8503, :3200, :7779), no CDC project thread — Muse.ai sweep proposed, nothing posted, user tabs untouched; `:8000/openapi.json` refused 10061 (no CDC server; shell cannot start one).
+- **Blocked per ladder:** `muse.powershell` refused (`sandbox enforcement unavailable`), so `pytest tests/`, Edge click-through, git/submodule sync, commits/pushes, deploys, external sends all blocked. Deltas in `TODO.md`.
+- **Secrets hygiene:** locations only, no values copied; rotation is Robert's call.
+
 ## Cycle 2026-12-22 (/loop 29m — escalated shell; FULL 53/53 + live Edge QA green, docs recorded, commit pending)
 - **Tests (verified this pass, project `.venv` Python 3.12.11):** units 5 (68s) + api/profile/analytics/spotify/governance-cache 19 (57s) + fit/crowd/referrals/observability/v032 13 (20s) + agents/audio/visuals/ml/multi-venue/neural/rbac 16 (27s) = **53 passed, 0 failed**. Warnings only (sklearn 1.8.0→1.10.0 pickle, `utcnow`, httpx/starlette — pre-existing).
 - **Live Edge QA (verified, own server + own audit tabs, user tabs untouched):** dashboard v3.5.9 render 10/10 pills; search QA-AUDIT-TEST → 200 + rendered result; Send HR → 200 + server read-back 134.0 avg/1 reading/spiking; predict 0.89 ml_random_forest 200; battle 200; visuals trigger active 200; analytics 200; governance propose+vote 200 with QA cleanup (0 remain, 12 tracks); vibe_orb/sync-qr/catalog/audio-stream(RIFF/WAVE) 200; WS accepted ×2; zero backend exceptions; network zero failed fetches (except trivial favicon 404 + 2 unknown-provenance /api/status 404s); console + page errors empty (page-load scope).
@@ -441,3 +468,15 @@
 - **Verified with evidence:** CDP `:9222/json/version` 200 Edge 159.0.4402.70 via web_fetch; `:9222/json/list` 200 with generic `Chat — Bobbi` at `https://muse.ai/` only, no CDC project thread — Muse.ai sweep stays proposed (nothing posted, user tabs untouched); `:8000/openapi.json` refused 10061 (no CDC server).
 - **Blocked per ladder:** `muse.powershell` refused (`sandbox enforcement unavailable`), so `pytest`, Edge click-through, git/submodule sync, commits/pushes, deploys, external sends all blocked. Recorded in `TODO.md`.
 - **Secrets hygiene:** locations only (`src/main.py:43`, `DEPLOY.md:45,76`); rotation is Robert's call.
+
+## Cycle 2026-12-22 (/loop 29m — file-tools + web_fetch; shell refused once, CDP 200, :8000 refused)
+- **Read-verified, no code edits:** 10/10 nav pills (`src/static/index.html:481-490`) resolve to section ids (497,528,626,677,707,744,770,802,824,867); 19 `fetch()` lines resolve with 0 orphan; P0 intact (bio GET/PATCH `src/main.py:638-665`, dual-shape biometrics `src/telemetry/api.py:10-35`, vote/vote_value + Any rule_value `src/api/governance.py:26-30,74-89`). `VERSION.md` 3.5.9 holds.
+- **Verified with evidence:** CDP `:9222/json/version` 200 Edge 159.0.4402.70; `:9222/json/list` 200 (CDP Audit Harness + frontend :5190 + downloads-hub visible, no CDC/Muse.ai project thread — sweep proposed, nothing posted, user tabs untouched); `:8000/openapi.json` refused 10061 (no CDC server).
+- **Blocked per ladder:** `muse.powershell` refused once (`sandbox enforcement unavailable`), so `pytest`, Edge click-through with read-back, git/submodule sync, commits/pushes, deploys, external sends stay blocked. Deltas in `TODO.md`.
+- **Secrets hygiene:** locations only, no values copied; rotation is Robert's call.
+
+## Cycle 2026-12-22 (/loop 29m — workflow fan-out sandbox-blocked, inline fallback + full CDP list read)
+- **Workflow:** 4 primaries + critic + synthesis attempted; primaries failed `windows_elevated sandbox users not ready`, synthesis partial with zero inspected evidence. Fell back inline: 10/10 nav pills present, control sites resolve, no code edits.
+- **CDP (verified via web_fetch):** `:9222/json/version` 200 Edge 159.0.4402.70; full `:9222/json/list` read (30 targets incl. generic `Chat — Bobbi` at a muse.ai thread URL — CDC project topic unverified without driving the tab). No post made, user tabs untouched; Muse.ai sweep stays proposed (needs Robert's thread + unanimous pass + go).
+- **Local `:8000` (verified):** serves Omnifeed API 1.0.42, not CDC — no CDC server running. Shell blocked, so no pytest, Edge click-through with read-back, git sync, commits/pushes, deploys, or external sends. `VERSION.md` 3.5.9 holds; secrets locations only.
+- **Docs:** deltas recorded in `TODO.md`; `ROADMAP.md` tiers + scope gate unchanged.
