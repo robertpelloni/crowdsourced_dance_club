@@ -1,5 +1,11 @@
 # HANDOFF.md - v3.5.9 (Comprehensive User Testing Guide & Documentation Synchronization)
 
+## Cycle 2026-12-22 (/loop 29m — file-tools + web_fetch; shell refused, no CDC server, docs recorded)
+- **Read-verified, no code edits:** 10/10 nav pills resolve (`src/static/index.html:481-490`); P0 bio GET/PATCH (`src/main.py:640-657`), dual-shape biometrics (`src/telemetry/api.py:10-35`), governance Any rule_value + vote/vote_value (`src/api/governance.py:26-30,74-89`), real login/register + token store (`index.html:1341-1384`). `VERSION.md` 3.5.9 holds.
+- **Verified with evidence:** CDP `:9222` 200 Edge 159.0.4402.70 (generic `Muse` at `https://muse.ai/` + infra tabs, no CDC project thread — Muse.ai sweep proposed, nothing posted, user tabs untouched). `:8000/openapi.json` refused 10061 — no CDC server running.
+- **Blocked per ladder:** `muse.powershell` refused (`sandbox enforcement unavailable`), so `pytest`, Edge click-through, git/submodule sync, commits/pushes, deploys, external sends all blocked. Recorded in `TODO.md`.
+- **Secrets hygiene:** locations only (`src/main.py:40-43`, `DEPLOY.md:45,76`); rotation is Robert's call.
+
 ## Cycle 2026-12-22 (/loop 29m — shell restored via approval; FULL 53/53 + TestClient 5/5 green, commit pending)
 - **Tests (verified this pass, project `.venv` Python 3.12.11):** units 5 (42s) + api/profile/analytics/spotify/governance-cache 19 (88s) + remaining 29 (47s) = **53 passed, 0 failed**. Warnings only (sklearn 1.8.0→1.10.0 pickle, `utcnow`, httpx/starlette — pre-existing).
 - **Behavior (verified, TestClient in-process):** `/openapi.json` + `/api/audio/webrtc-config` (`enabled False`, fallback `/api/audio/stream`) + proposals + vibe-summary + `/` (73KB) all 200.
