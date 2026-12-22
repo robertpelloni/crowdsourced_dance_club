@@ -6,7 +6,8 @@
 - **Known wedge:** automation channel drops after one click per session (daemon 10060, WS-DOM-churn pattern, server unaffected) — recovered via reload + fresh session; prediction-click and auth-modal-register outcomes stay proposed, covered server-side (predict POST 200; prior TestClient auth round-trip).
 - **Muse.ai sweep stays proposed:** CDP `:9222` 200 Edge 159.0.4402.70, tabs are frontend :5190 + downloads-hub only — no CDC project thread; external send needs checks + unanimous pass + Robert go. Nothing posted.
 - **Finding for report:** server log prints `Error loading Neural Conductor model: __cinit__() takes exactly 4 positional arguments (3 given)` at startup — fallback path works (predict 200 via ml_random_forest) so non-blocking, but real retraining/model rebuild recommended (matches standing sklearn-drift note).
-- **Git:** fetch clean, `main...origin/main` in sync; submodule reference-staging; M HANDOFF.md + M TODO.md + `?? report.fleet-draft.md` (user property). Server stopped, port 8000 free. Commit+push next per ladder (checks green).
+- **Git:** fetch clean, `main...origin/main` in sync; submodule reference-staging. Committed + pushed `5fd1139` (TODO + HANDOFF only). `?? report.fleet-draft.md` untouched (user property). Server stopped, port 8000 free.
+- **`tracks.db` left `M` — needs Robert:** working-vs-HEAD quantified (tracks 12=12, users 241/227, requests 44/42, user_votes 22/21, song_feedback 19/18, proposals 6/5 seed-titled, gov_votes 0=0); all deltas from this pass's audit server run, QA rows cleaned. `git checkout -- tracks.db` was denied (irreversible in headless run) — Robert's call to restore.
 - **Secrets hygiene:** locations only, no values copied; rotation is Robert's call.
 
 ## Cycle 2026-12-22 (/loop 29m — file-tools + web_fetch; shell refused, CDP 200, :8000 refused, docs recorded)
