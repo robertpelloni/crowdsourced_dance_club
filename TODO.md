@@ -1,5 +1,19 @@
 # TODO List
 
+## Audit Findings — 2026-12-23 loop (/loop 29m; escalated shell; FULL 53/53 + live 7/7 green)
+- [x] `pytest tests/` **53 passed, 0 failed** (project `.venv`, four slices: 5 + 19 + 13 + 16). Warnings only (sklearn pickle version, `utcnow` — pre-existing).
+- [x] Live-server crawl **7/7 green** (own uvicorn 127.0.0.1:8002, stopped by PID after): openapi, dashboard (title v3.5.9), catalog search, vibe-summary, governance proposals, visuals status, vibe_orb — all 200. First probe run misreported FAIL (missing `-UseBasicParsing` in PS 5.1); server access log proved 200s, re-run confirmed.
+- [x] Parity/P0 read-verified, no code edits: 10/10 nav pills resolve; bio GET/PATCH, dual-shape biometrics, governance vote/vote_value + Any rule_value intact. `VERSION.md` 3.5.9 holds.
+- [x] Git fetch clean, in sync; submodule reference-staging; `tracks.db` restored via checkout (backup in `$env:TEMP\cdc-tracks-backup`); `report.fleet-draft.md` untouched.
+- [ ] Muse.ai sweep + Edge CDP click-through stay **proposed** (CDP `:9222` refused — no Edge listener, no project thread; external sends need unanimous pass + Robert go).
+- [ ] Standing debt unchanged: vibe-score drift, verbatim DB helpers, WebRTC stub, OLA, AR, Rust port. Secrets locations only; rotation is Robert's call.
+
+## Audit Findings — 2026-12-22 loop (/loop 29m; file-tools + web_fetch; shell refused once, CDP 200 Edge .72, :8000 refused)
+- [x] Shell: `muse.powershell` refused once (`sandbox enforcement unavailable`); not retried. `pytest`, server start, git/submodule sync, commits/pushes blocked — no green checks, no commit/push per ladder.
+- [x] CDP verified via `web_fetch`: `:9222/json/version` 200 Edge 159.0.4402.72; `:9222/json/list` 200 Copilot + about:blank + sync dialog only, no CDC/Muse.ai project thread — sweep proposed, nothing posted, user tabs untouched.
+- [x] Parity/P0 read-verified, no code edits: 10/10 nav pills (`src/static/index.html:481-490`); bio GET/PATCH (`src/main.py:638-665`); dual-shape biometrics (`src/telemetry/api.py:10-35`); governance Any rule_value + vote/vote_value (`src/api/governance.py:26-30,74-89`). `VERSION.md` 3.5.9 holds.
+- [x] Local probe refused: `:8000/openapi.json` refused 10061 (no CDC server); Edge full-route crawl stays proposed. Secrets locations only; rotation is Robert's call.
+
 ## Immediate / Short-Term Tasks
 - [x] Deduplicate route definitions in `src/main.py` and mount all modular routers (`ml_endpoints`, `governance`, `telemetry`).
 - [x] Consolidate multi-page dashboard UI into unified single-page layout (`src/static/index.html`) with interactive tooltips and high-value feature prioritization.
@@ -276,6 +290,12 @@
 - [x] Secrets hygiene locations only, no values copied; rotation is Robert's call.
 - [ ] Blocked per ladder: shell refused (`sandbox enforcement unavailable`), so `pytest`, Edge click-through, git/submodule sync, commits/pushes, deploys, external sends stay blocked. Standing debt unchanged.
 
+## Audit Findings — 2026-12-22 loop (/loop 29m; file-tools only — shell + CDP + server all refused, P0/anchors re-verified)
+- [x] Parity-first UI **read-verified, no code edits**: 34 REST decorators (`src/main.py:542-1303`) + `/ws/clubgoer` (`:806`) + 6 router endpoints; 10/10 section ids (floor 497, audio 528, telemetry 626, visuals 677, analytics 707, queue 744, ml 770, governance 802, profile 824, agents 867); 19 fetch lines resolve, 0 orphan; P0 intact (bio GET `:639-646` + PATCH persist `:656-657`, dual-shape biometrics `src/telemetry/api.py:10-35`, governance Any rule_value + vote/vote_value `src/api/governance.py:26-30,74-89`). `VERSION.md` 3.5.9 holds.
+- [x] Probes **refused with evidence**: `muse.powershell` refused (`sandbox enforcement unavailable: windows_elevated setup_required`); CDP `:9222/json/version` refused 10061 via web_fetch (no Edge listener this pass); `:8000/openapi.json` refused 10061 (no CDC server). Muse.ai sweep stays proposed (nothing posted, user tabs untouched).
+- [x] Secrets hygiene locations only, no values copied; rotation is Robert's call.
+- [ ] Blocked per ladder: `pytest`, Edge click-through with read-back, git/submodule sync, commits/pushes, deploys, external sends — no green checks, no unanimous multi-model pass, no Robert go. Standing debt unchanged.
+
 ## Audit Findings — 2026-12-22 loop continuation (full route manifest + fetch cross-check + gap extraction, file-tools only)
 - [x] Route manifest read-verified: `src/main.py` 34 REST + 1 WS (`@app.get/post` 542-1303 incl. `/`, `/catalog`, catalog/search, spotify-import, register, login, `/api/me` GET+PATCH, crowd-stats, leaderboard, history x3, sync-qr, change-password, feedback/song, visuals status/trigger, agents/battle, `/ws/clubgoer` :806, render-highlights, events x2, feedback, admin feedback, venues x2, admin health, vibe-report, ml retrain, vibe-summary, track streaming, webrtc-config, audio/stream, create-event) + 6 router endpoints (governance proposals POST/GET/vote, ml predict, telemetry biometrics POST/GET).
 - [x] Fetch-to-route 21 lines → 17 targets, 0 orphan (`src/static/index.html:1032-1446`): catalog/search→`:550`, spotify-import→`:577`, feedback/song→`:727`, audio/stream→`:1248`, webrtc-config→`:1228`, telemetry/biometrics→router, admin retrain→`:1203`, ml/predict→router, render-highlights ×1→`:1122`, governance proposals GET+POST→router, vote→router, `/api/me` GET+PATCH→`:638,648`, login→`:629`, register→`:608`, battle→`:781`, visuals trigger→`:765`, vibe-summary→`:1213`. Note: dashboard never GETs `/api/visuals/status` (`:760`, read-only).
@@ -313,3 +333,59 @@
 - [x] Git: fetch/pull clean, `main...origin/main` in sync; local jules-*/main-1283* branches carry 0 unique commits (60/189 behind) — nothing stranded; submodule `external/auto_dj_script` uninitialized reference-staging (clone refused: non-empty dir; scope gate holds). `tracks.db` restored via `git checkout --` after backup to `$env:TEMP\cdc-tracks-backup` (reversible); tree clean except `?? report.fleet-draft.md` (user property, untouched).
 - [ ] Muse.ai sweep stays **proposed**: no CDC project thread on `:9222` (nothing posted, user tabs untouched); external send needs checks + unanimous multi-model pass + Robert's go — no other-model tool exists in this session, so multi-model debate cannot run here. Unblock: Robert names/opens the CDC thread and says go.
 - [x] Secrets hygiene locations only, no values copied (`src/main.py:40-43`, `src/api/utils.py:15-18`, `DEPLOY.md:45,76`); rotation is Robert's call. Standing debt unchanged.
+
+## Audit Findings — 2026-12-22 loop (/loop 29m; escalated shell restored — 24/24 pytest green + CDP verified)
+- [x] `pytest` **verified 24 passed** this pass (project `.venv`): units 5 in 62s + api/profile_ext/analytics/spotify/governance-cache 19 in 57s. Warnings only (sklearn pickle, `utcnow`, httpx/starlette — pre-existing). Full 53 not re-run; prior 53/53 green stands.
+- [x] Git sanitization **verified**: `main...origin/main` in sync, `?? report.fleet-draft.md` only (user property, untouched); local AI branches carry 0 unique commits — nothing stranded; `tracks.db` + `head.db` clean; `external/auto_dj_script` holds only README (uninitialized reference-staging per scope gate, no build cycles).
+- [x] Parity-first UI **read-verified**: 10/10 nav pills (`src/static/index.html:481-490`) resolve to 10/10 section ids (497/528/626/677/707/744/770/802/824/867). P0 intact: bio GET + PATCH persist, dual-shape biometrics (`src/telemetry/api.py:10-35`), governance vote/vote_value + Any rule_value (`src/api/governance.py:26-30,74-89`). No code edits.
+- [x] Probes **verified with evidence**: CDP `:9222/json/version` 200 Edge 159.0.4402.70; `:9222/json/list` 200 (visible slice about:blank + edge newtab, no CDC thread — Muse.ai sweep stays proposed, nothing posted, user tabs untouched); `:8000/openapi.json` refused 10061 (no CDC server running).
+- [ ] Edge click-through crawl with read-back, Muse.ai sweep, git fetch/pull/submodule sync, commits/pushes, deploys stay proposed per ladder. No code edits so no commit needed. Secrets locations only; rotation is Robert's call.
+
+## Audit Findings — 2026-12-22 loop (/loop 29m; file-tools + web_fetch; shell refused once, CDP 200, :8000 refused)
+- [x] Shell: `muse.powershell` refused once (`sandbox enforcement unavailable: windows_elevated setup_required`); not retried. `pytest`, server start, git/submodule sync, commits/pushes blocked — no green checks, no commit/push per ladder.
+- [x] CDP verified via `web_fetch`: `:9222/json/version` 200 Edge 159.0.4402.70; `:9222/json/list` 200 (visible slice about:blank + edge newtab; full body truncated at 100k chars so CDC/Muse.ai thread presence beyond visible slice is unknown — sweep stays proposed, nothing posted, user tabs untouched).
+- [x] Parity holding read-verified: 10/10 nav pills present (`src/static/index.html:481-490`); P0 intact — dual-shape biometrics (`src/telemetry/api.py:10-35`), governance Any `rule_value` + vote/vote_value (`src/api/governance.py:26-30,74-89`); `VERSION.md` 3.5.9 holds. No code edits.
+- [x] Local CDC probe refused with evidence: `GET 127.0.0.1:8000/openapi.json` refused 10061 (no CDC server); Edge full-route crawl with read-back stays proposed. Secrets locations only; rotation is Robert's call.
+
+## Audit Findings — 2026-12-22 loop (/loop 29m; file-tools + web_fetch; shell refused, CDP 200, :8000 refused)
+- [x] Parity-first UI read-verified, no code edits: 10/10 nav pills (`src/static/index.html:481-490`) resolve to section ids (floor 497, audio 528, telemetry 626, visuals 677, analytics 707, queue 744, ml 770, governance 802, profile 824, agents 867); 33 REST + `/ws/clubgoer` (`src/main.py:806`) + 6 router endpoints; 18 fetch targets resolve, 0 orphan.
+- [x] P0 read-verified intact: bio GET returns + PATCH persists (`src/main.py:638-665`); dual-shape biometrics (`src/telemetry/api.py:10-35`); governance Any `rule_value` + vote/vote_value (`src/api/governance.py:26-30,74-89`); `VERSION.md` 3.5.9 holds.
+- [x] Probes verified via web_fetch: CDP `:9222/json/version` 200 Edge 159.0.4402.70; `:9222/json/list` 200 (generic ad iframes in visible slice, no CDC/Muse.ai project thread — sweep stays proposed, nothing posted, user tabs untouched); `:8000/openapi.json` refused 10061 (no CDC server).
+- [ ] Blocked per ladder: `muse.powershell` refused (`sandbox enforcement unavailable`), so `pytest`, Edge click-through, git/submodule sync, commits/pushes, deploys, external sends stay blocked. Standing debt unchanged (vibe-score drift, verbatim DB helpers, WebRTC stub, OLA, AR, Rust port).
+
+## Audit Findings — 2026-12-22 loop (/loop 29m; file-tools + web_fetch; shell refused once, CDP 200, :8000 = Go SuperTorrent)
+- [x] Shell: `muse.powershell` refused once (`sandbox enforcement unavailable: windows_elevated setup_required`); not retried. `pytest`, server start, git/submodule sync, commits/pushes blocked — no green checks, no commit/push per ladder.
+- [x] CDP verified via `web_fetch`: `:9222/json/version` 200 Edge 159.0.4402.70; `:9222/json/list` 200 (visible slice ad iframes only, full body truncated at 100k chars — CDC/Muse.ai project thread presence beyond slice unknown; sweep stays proposed, nothing posted, user tabs untouched).
+- [x] Parity-first UI read-verified, no code edits: 10/10 nav pills (`src/static/index.html:481-490`) resolve to section ids (floor 497, audio 528, telemetry 626, visuals 677, analytics 707, queue 744, ml 770, governance 802, profile 824, agents 867); 33 REST + `/ws/clubgoer` + 6 router endpoints; 19 fetch lines resolve, 0 orphan.
+- [x] P0 read-verified intact: bio GET returns + PATCH persists (`src/main.py:638-665`); dual-shape biometrics (`src/telemetry/api.py:10-35`); governance Any `rule_value` + vote/vote_value (`src/api/governance.py:26-30,74-89`). `VERSION.md` 3.5.9 holds.
+- [x] Local probe: `GET 127.0.0.1:8000/openapi.json` 200 `Go SuperTorrent control plane 0.3.0-go` (unrelated service, new vs prior Omnifeed/Hymn/ODCNN sightings) — no CDC server running. Edge full-route crawl with read-back stays proposed.
+- [x] Secrets hygiene locations only (`src/main.py:40-43`, `src/api/utils.py:15-18`, `DEPLOY.md:45,76`); rotation is Robert's call. Standing debt unchanged.
+
+## Audit Findings — 2026-12-22 loop (/loop 29m; file-tools + web_fetch; shell refused, CDP 200 with generic Muse tab, :8000 = Go SuperTorrent)
+- [x] Shell: `muse.powershell` refused (`sandbox enforcement unavailable`); not retried. `pytest`, server start, git/submodule sync, commits/pushes blocked — no green checks, no commit/push per ladder.
+- [x] CDP verified via `web_fetch`: `:9222/json/version` 200 Edge 159.0.4402.70; `:9222/json/list` 200 shows generic `Muse` page at `https://muse.ai/` (id C77D49B413F3215864274AF14F43EDBA) plus DANCE :4193 and ad iframes — no CDC project-specific thread, so Muse.ai sweep stays proposed (nothing posted, user tabs untouched).
+- [x] Parity-first UI read-verified, no code edits: 10/10 nav pills (`src/static/index.html:481-490`) resolve to section ids (497,528,626,677,707,744,770,802,824,867); 34 REST decorators in `src/main.py` + `/ws/clubgoer` (`:806`) + 6 router endpoints (governance x3, ml x1, telemetry x2); 19 fetch lines resolve, 0 orphan.
+- [x] P0 read-verified intact: bio GET (`src/main.py:638-646`) + PATCH persist (`:656-657`); dual-shape biometrics (`src/telemetry/api.py:10-35`); governance Any `rule_value` + vote/vote_value (`src/api/governance.py:26-30,74-89`). `VERSION.md` 3.5.9 holds.
+- [x] Local probe: `GET 127.0.0.1:8000/openapi.json` 200 `Go SuperTorrent control plane 0.3.0-go` (unrelated) — no CDC server running. Edge full-route crawl with read-back stays proposed.
+- [x] Secrets hygiene locations only, no values copied; rotation is Robert's call. Standing debt unchanged (vibe-score drift, verbatim DB helpers, WebRTC stub, OLA, AR, Rust port).
+
+## Audit Findings — 2026-12-22 loop (/loop 29m; file-tools only — shell + CDP + server all refused, P0/anchors/fetch re-verified)
+- [x] Parity-first UI **read-verified, no code edits**: 10/10 nav pills (`src/static/index.html:481-490`) resolve to 10/10 section ids (497,528,626,677,707,744,770,802,824,867, confirmed by search this pass); 18 `fetch()` sites resolve (`index.html:1056-1446` to `src/main.py` + ml/governance/telemetry routers), 0 orphan; 33 REST + `/ws/clubgoer` (`src/main.py:806`) + 6 router endpoints; P0 intact (bio GET `:645` + PATCH persist `:656-657`, dual-shape biometrics `src/telemetry/api.py:10-35`, governance Any rule_value + vote/vote_value `src/api/governance.py:26-30,74-89`). `VERSION.md` 3.5.9 holds.
+- [x] Probes **refused with evidence**: `muse.powershell` refused (`sandbox enforcement unavailable: windows_elevated setup_required`); `web_fetch` to `127.0.0.1:9222/json/version`, `/json/list`, and `:8000/openapi.json` all refused 10061 (no Edge listener + no CDC server this pass). Muse.ai sweep stays proposed (nothing posted, user tabs untouched).
+- [x] Secrets hygiene locations only, no values copied; rotation is Robert's call.
+- [ ] Blocked per ladder: `pytest`, Edge click-through with read-back, git/submodule sync, commits/pushes, deploys, external sends — no green checks, no unanimous pass, no Robert go. Standing debt unchanged.
+
+## Audit Findings — 2026-12-22 loop continuation (runtime re-probe: shell + :9222 + :8000 all refused, legs held)
+- [x] Re-probes from current session with evidence: `muse.powershell Get-Location` refused (`sandbox enforcement unavailable: windows_elevated setup_required` — never started); `web_fetch 127.0.0.1:9222/json/version` refused 10061 (no Edge listener); `web_fetch 127.0.0.1:8000/openapi.json` refused 10061 (no CDC server). No leg responded, so no pytest, crawl, sweep, or sync executed.
+- [x] Holding: prior read-verified state stands (10/10 pills, 18 fetches 0 orphan, P0 intact, VERSION 3.5.9); no code edits. Secrets locations only; rotation is Robert's call.
+- [ ] Still blocked per ladder: `pytest`, Edge CDP crawl with read-back, Muse.ai sweep, git/submodule sync, commits/pushes, deploys, external sends — concrete blocker is sandbox/listener layer, not repo.
+
+## Audit Findings — 2026-12-22 loop continuation (awaiting Robert unblock, no re-verify)
+- [ ] Pending Robert: shell restore, CDC server + Edge listener, CDC thread name and go for external sends. No pytest, crawl, sweep, sync, push, or deploy until then. Prior P0/anchors/fetch holding stands; no code edits.
+
+## Audit Findings — 2026-12-22 loop (/loop 29m; workflow sandbox-blocked, inline file-tools fallback)
+- [x] Workflow fan-out attempted first (6 primaries parallel) — all failed `sandbox enforcement unavailable: windows_elevated setup_required`; critic recorded zero inspected evidence; synthesis same failure. Fell back inline per ladder, no code edits.
+- [x] Parity-first UI read-verified this pass: 10/10 nav pills (`src/static/index.html:481-490`) resolve to section ids (floor 497, audio 528, telemetry 626, visuals 677, analytics 707, queue 744, ml 770, governance 802, profile 824, agents 867); 10 section ids confirmed by search; 18 fetch sites resolve (1056-1446 incl. catalog, feedback/song, webrtc-config, biometrics, retrain, predict, render-highlights x1, governance, /api/me, login/register, battle, visuals trigger, vibe-summary), 0 orphan.
+- [x] P0 read-verified intact: bio GET returns `bio` (`src/main.py:638-646`) + PATCH persists (`:656-657`); dual-shape biometrics (`src/telemetry/api.py:10-35`); governance Any `rule_value` + vote/vote_value (`src/api/governance.py:26-30,74-89`). `VERSION.md` 3.5.9 holds. Tiers/scope unchanged per `ROADMAP.md` (Tier1 brain/dashboard/conductor; Tier2 telemetry/DAO/analytics/visuals/imports/battles/tray/mobile/orb; Tier3 WebRTC/OLA/AR/Rust; `external/auto_dj_script` reference-staging).
+- [x] Probes refused with evidence: `muse.powershell` refused (`sandbox enforcement unavailable`); `web_fetch` to `:9222` needs headless approval. So `pytest`, Edge click-through with read-back, Muse.ai sweep, git/submodule sync, commits/pushes, deploys, external sends stay blocked per ladder. Nothing posted, user tabs untouched.
+- [x] Secrets hygiene locations only, no values copied (`src/main.py:40-43`, `DEPLOY.md:45,76`); rotation is Robert's call.
