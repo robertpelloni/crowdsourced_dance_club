@@ -1,6 +1,21 @@
 # TODO List
 
 ## Audit Findings — 2026-12-23 loop (/loop 29m; escalated shell; FULL 53/53 + live 7/7 green)
+- [x] `pytest tests/` **53 passed, 0 failed** (project `.venv` Python 3.12.11: units 5 in 43s + api/profile/analytics/spotify/governance-cache 19 in 78s + fit/crowd/referrals/observability/v032 13 in 103s + agents/audio/visuals/ml/multi-venue/neural/rbac 16 in 368s). Warnings only (sklearn 1.8.0→1.10.0 pickle, `utcnow`, httpx/starlette — pre-existing).
+- [x] Live-server crawl **7/7 green** (own uvicorn 127.0.0.1:8002, stopped by PID after, port free): openapi, `/` (title v3.5.9 confirmed True, ~73KB), catalog search, vibe-summary, governance proposals, visuals status, vibe_orb — all 200. GETs only, no QA rows written.
+- [x] Parity/P0 read-verified, no code edits: 10/10 nav pills (`src/static/index.html:481-490`) resolve to 10/10 section ids; bio GET/PATCH (`src/main.py:638-665`); dual-shape biometrics (`src/telemetry/api.py:10-35`); governance Any rule_value + vote/vote_value (`src/api/governance.py:26-30,74-89`). `VERSION.md` 3.5.9 holds.
+- [x] CDP `:9222` refused 10061 via shell probe (no Edge listener this pass) — Edge click-through stays proposed, user tabs untouched. Muse.ai sweep stays proposed (no project thread; external send needs unanimous pass + Robert go).
+- [x] Git fetch clean, `main...origin/main` in sync; submodule `external/auto_dj_script` uninitialized reference-staging per scope gate. `tracks.db` restored via checkout after TEMP backup (GET-only run). `?? report.fleet-draft.md` untouched (user property).
+- [x] Secrets locations only, no values copied (`src/main.py:43`, `src/api/utils.py:15-18`, `DEPLOY.md:45,76`); rotation is Robert's call. Standing debt unchanged.
+- [ ] Muse.ai sweep, Edge click-through, deploys stay proposed.
+
+## Audit Findings — 2026-12-23 loop (/loop 29m; file-tools only; shell + web_fetch blocked, P0 read-verified)
+- [x] Workflow discovery launched but children blocked (`windows_elevated setup_required`); fell back to parent file-tools reads. No mutations from workflow.
+- [x] Shell `muse.powershell` refused (`sandbox enforcement unavailable`); `web_fetch` needs approval in headless run — `pytest`, server start, Edge CDP click-through, git sync, commits/pushes all blocked per ladder.
+- [x] Parity/P0 read-verified, no code edits: 10/10 nav pills (`src/static/index.html:481-490`); bio GET/PATCH persists + returns (`src/main.py:638-665`); dual-shape biometrics (`src/telemetry/api.py:10-35`); governance Any rule_value + vote/vote_value (`src/api/governance.py:26-30,74-89`). `VERSION.md` 3.5.9 holds.
+- [ ] `pytest tests/`, live server read-back, Edge CDP crawl with read-back, Muse.ai sweep, deploys stay proposed. Secrets locations only; rotation is Robert's call.
+
+## Audit Findings — 2026-12-23 loop (/loop 29m; escalated shell; FULL 53/53 + live 7/7 green)
 - [x] `pytest tests/` **53 passed, 0 failed** (project `.venv`, four slices: 5 + 19 + 13 + 16). Warnings only (sklearn pickle version, `utcnow` — pre-existing).
 - [x] Live-server crawl **7/7 green** (own uvicorn 127.0.0.1:8002, stopped by PID after): openapi, dashboard (title v3.5.9), catalog search, vibe-summary, governance proposals, visuals status, vibe_orb — all 200. First probe run misreported FAIL (missing `-UseBasicParsing` in PS 5.1); server access log proved 200s, re-run confirmed.
 - [x] Parity/P0 read-verified, no code edits: 10/10 nav pills resolve; bio GET/PATCH, dual-shape biometrics, governance vote/vote_value + Any rule_value intact. `VERSION.md` 3.5.9 holds.
